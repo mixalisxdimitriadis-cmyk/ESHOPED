@@ -35,7 +35,89 @@
     <style id="preloader-dark">
       .preloader{background-color:#000308 !important}
       .preloader .lds-ellipsis div{background:#0B6BE0 !important}
-    </style>
+    .em-header-inner{height:auto !important}
+.em-panel{background:#0A0C10 !important}
+.em-catfoot{margin:14px 0 0;font-size:13px;color:#878D95}
+.em-catfoot a{color:#3D93B5;font-weight:600}
+/* panel κατασκευαστών: 7 ομάδες σε περασιά + φωτό δεξιά */
+.em-catgrid-7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 300px;gap:16px;align-items:start}
+.em-catcol h4{border:0;font-size:11.5px;font-weight:700;color:#F0F2F4;margin:0 0 9px;letter-spacing:0;text-transform:none}
+.em-catcol ul{list-style:none;margin:0;padding:0}
+.em-catcol li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.95}
+.em-catcol li a{color:#C8CDD3;text-decoration:none}
+.em-catcol li a:hover{color:#3D93B5}
+@media (max-width:1200px){.em-catgrid-7{grid-template-columns:repeat(4,minmax(0,1fr));}.em-catgrid-7 .em-catimg{display:none}}
+.em-catcol li,.mp-col li{list-style:none !important}
+.em-catcol li::marker,.mp-col li::marker{content:none;display:none}
+
+/* --- στίχιση bullets + hover box --- */
+.em-catcol,.mp-col{padding:12px 14px !important;border-radius:8px;transition:background .16s ease,box-shadow .16s ease}
+.em-catcol h4,.mp-col h4{font-weight:800 !important;color:#FFFFFF !important;font-size:11.5px !important;line-height:1.25 !important;
+  letter-spacing:.01em;margin:0 0 12px !important;border:0 !important;padding:0 !important;text-transform:none !important}
+.em-catcol ul,.mp-col ul{list-style:none !important;margin:0 !important;padding:0 !important}
+.em-catcol li,.mp-col li{display:flex !important;align-items:flex-start;gap:9px;
+  list-style:none !important;padding:0 0 0 0 !important;margin:0 0 9px !important;
+  font-size:12px !important;line-height:1.35 !important;overflow-wrap:break-word}
+.em-catcol li::marker,.mp-col li::marker{content:none !important;display:none !important}
+.em-catcol li::before,.mp-col li::before{content:"" !important;flex:0 0 5px;width:5px;height:5px;
+  margin-top:6px;border-radius:1px;background:#3D93B5 !important;position:static !important;top:auto !important;left:auto !important}
+.em-catcol li a,.mp-col li a{color:#C9CFD6 !important;text-decoration:none;display:block}
+/* --- πλέγμα: πιο στενή φωτό, συμμετρία --- */
+.em-catgrid-7{grid-template-columns:repeat(7,minmax(0,1fr)) 230px !important;gap:8px !important;align-items:stretch !important}
+.mp-cols-7{grid-template-columns:repeat(7,minmax(0,1fr)) !important;gap:10px !important}
+.mp-media{margin-left:14px}
+
+/* hover: πιο σκούρο & διαφανές */
+/* ενεργή υποκατηγορία (μετά το click) */
+.em-catcol li.is-current,.mp-col li.is-current{background:rgba(87,178,213,.22);border-radius:6px}
+.em-catcol li.is-current a,.mp-col li.is-current a{color:#FFFFFF !important;font-weight:600}
+.em-catcol li.is-current::before,.mp-col li.is-current::before{background:#7FD3F5 !important}
+
+/* ίδιο ύψος τίτλου σε όλες τις στήλες -> περασιά στα bullets */
+.em-catcol h4,.mp-col h4{min-height:30px;display:flex;align-items:flex-end}
+/* χωρίς τετράγωνο focus στο μενού */
+.site-header .nav-link:focus,.site-header .nav-link:focus-visible{outline:none !important;box-shadow:none !important;border:0 !important}
+.em-nav a:focus,.em-nav a:focus-visible{outline:none !important}
+
+/* --- «template» κουτί ανά κατηγορία --- */
+.em-catcol,.mp-col{background:rgba(17,29,54,.92) !important;border:1px solid rgba(64,96,148,.35) !important;
+  border-radius:10px !important;padding:12px 10px !important;box-shadow:0 8px 22px -18px rgba(0,0,0,.9)}
+.em-catcol h4,.mp-col h4{font-size:13.5px !important;font-weight:800 !important;line-height:1.2 !important;
+  min-height:34px;display:flex;align-items:flex-end;color:#fff !important;margin:0 0 10px !important;
+  padding:0 2px 8px !important;border-bottom:1px solid rgba(255,255,255,.08) !important}
+.em-catcol li,.mp-col li{margin:0 -10px !important;padding:6px 10px !important;border-radius:5px;
+  font-size:12.5px !important;transition:background .13s ease}
+.em-catcol li:hover,.mp-col li:hover{background:#2F5AD6 !important}
+.em-catcol li:hover a,.mp-col li:hover a{color:#fff !important}
+.em-catcol li:hover::before,.mp-col li:hover::before{background:#fff !important}
+.em-catcol li.is-current,.mp-col li.is-current{background:#3E6BEA !important}
+.em-catcol li.is-current a,.mp-col li.is-current a{color:#fff !important;font-weight:600}
+.em-catcol li.is-current::before,.mp-col li.is-current::before{background:#fff !important}
+.em-panel-inner{padding-bottom:18px}
+.mega-products .mp-inner{padding-bottom:18px}
+.em-catfoot,.mp-foot{margin-top:16px !important}
+
+/* === εφέ όπως το auril: γέμισμα γραμμής από αριστερά + fade panel === */
+.em-catcol li,.mp-col li{position:relative;overflow:hidden;isolation:isolate}
+.em-catcol li::after,.mp-col li::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;
+  background:#2F5AD6;transition:width .2s ease-in-out;z-index:-1;border-radius:5px}
+.em-catcol li:hover::after,.mp-col li:hover::after{width:100%}
+.em-catcol li.is-current::after,.mp-col li.is-current::after{width:100%;background:#3E6BEA}
+.em-catcol li:hover,.mp-col li:hover{background:transparent !important}
+.em-catcol li.is-current,.mp-col li.is-current{background:transparent !important}
+/* λεπτοί διαχωριστές */
+.em-catcol li:not(:last-child),.mp-col li:not(:last-child){border-bottom:1px solid rgba(255,255,255,.07)}
+/* fade-in του panel */
+/* top-level: γέμισμα από πάνω */
+.em-nav a,.site-header .main-nav .nav-link{position:relative;z-index:1}
+.em-nav a::before,.site-header .main-nav .nav-link::before{content:"";position:absolute;left:-8px;right:-8px;top:-4px;
+  height:0;background:#1B4FB8;border-radius:4px;transition:height .2s ease-in-out;z-index:-1}
+.em-nav a:hover::before,.site-header .main-nav .nav-link:hover::before{height:calc(100% + 8px)}
+
+/* χωρίς κουτί στις κατηγορίες — μένει μόνο το hover της γραμμής */
+.em-catcol,.mp-col{background:transparent !important;border:0 !important;box-shadow:none !important;
+  border-radius:0 !important;padding:0 8px !important}
+</style>
 <style id="v5-index-overrides">
 /* ===== V5 / index — διορθώσεις header & hero (μόνο index) ===== */
 .em-header-inner{display:block !important;padding:0}
@@ -149,7 +231,7 @@
                 <nav class="em-navrow" aria-label="Κύριο μενού">
                     <ul class="em-nav">
                         <li><a href="#">Η Εταιρεία</a></li>
-                        <li><a href="category.html">Κατηγορίες</a></li>
+                        <li><a href="category.html" data-panel="products" aria-expanded="false">Κατηγορίες</a></li>
                         <li><a href="#">Επικοινωνία</a></li>
                     </ul>
                 </nav>
@@ -157,62 +239,19 @@
 
             <!-- ================= PANEL: ΠΡΟΪΟΝΤΑ ================= -->
             <div class="em-panel" id="em-panel-products">
-                <div class="em-panel-inner">
-                    <div class="em-tabs">
-                        <button class="em-tab is-active" type="button">Καπάκια &amp; Κεφαλή</button>
-                        <button class="em-tab" type="button">Κινούμενα Μέρη</button>
-                        <button class="em-tab" type="button">Χρονισμός &amp; Λίπανση</button>
-                        <button class="em-tab" type="button">Εργαλεία &amp; Αναλώσιμα</button>
-                    </div>
-
-                    <div class="em-tabbody is-active">
-                        <div class="em-catgrid">
-                            <div class="em-catcol">
-                                <h4>Κεφαλή κινητήρα</h4>
-                                <ul><li><a href="category.html?cat=53-kapakia">Καπάκια</a></li><li><a href="#">Βαλβίδες</a></li><li><a href="#">Ελατήρια</a></li></ul>
-                            </div>
-                            <div class="em-catcol">
-                                <h4>Βαλβιδικός μηχανισμός</h4>
-                                <ul><li><a href="#">Ωστήρια</a></li><li><a href="#">Οδηγοί</a></li></ul>
-                            </div>
-                            <div class="em-catcol">
-                                <h4>Στεγάνωση κεφαλής</h4>
-                                <ul><li><a href="#">Τσιμουχάκια</a></li><li><a href="#">Φλάντζες</a></li></ul>
-                            </div>
-                            <div class="em-catimg has-img"><img src="assets/images/hero/hero_big_1_technician.jpg" alt="Κατηγορία" loading="lazy"></div>
-                        </div>
-                    </div>
-
-                    <div class="em-tabbody">
-                        <div class="em-catgrid">
-                            <div class="em-catcol"><h4>Έμβολα</h4><ul><li><a href="#">Έμβολα</a></li><li><a href="#">Ελατήρια εμβόλων</a></li><li><a href="#">Πείροι</a></li></ul></div>
-                            <div class="em-catcol"><h4>Στρόφαλος</h4><ul><li><a href="#">Στρόφαλοι</a></li><li><a href="#">Μπιέλες</a></li><li><a href="#">Κομβία</a></li></ul></div>
-                            <div class="em-catcol"><h4>Κορμός</h4><ul><li><a href="#">Χιτώνια</a></li><li><a href="#">Έδρανα</a></li></ul></div>
-                            <div class="em-catimg has-img"><img src="assets/images/hero/hero_big_2_brake.jpg" alt="Κατηγορία" loading="lazy"></div>
-                        </div>
-                    </div>
-
-                    <div class="em-tabbody">
-                        <div class="em-catgrid">
-                            <div class="em-catcol"><h4>Χρονισμός</h4><ul><li><a href="#">Ιμάντες</a></li><li><a href="#">Τεντωτήρες</a></li><li><a href="#">Αντλίες νερού</a></li></ul></div>
-                            <div class="em-catcol"><h4>Λίπανση</h4><ul><li><a href="#">Φίλτρα λαδιού</a></li><li><a href="#">Αντλίες λαδιού</a></li></ul></div>
-                            <div class="em-catcol"><h4>Ψύξη</h4><ul><li><a href="#">Θερμοστάτες</a></li><li><a href="#">Ψυγεία</a></li></ul></div>
-                            <div class="em-catimg has-img"><img src="assets/images/hero/hero_new_3_parts_tall.jpg" alt="Κατηγορία" loading="lazy"></div>
-                        </div>
-                    </div>
-
-                    <div class="em-tabbody">
-                        <div class="em-catgrid">
-                            <div class="em-catcol"><h4>Εργαλεία</h4><ul><li><a href="#">Εργαλεία κινητήρα</a></li><li><a href="#">Κλειδιά ροπής</a></li></ul></div>
-                            <div class="em-catcol"><h4>Αναλώσιμα</h4><ul><li><a href="#">Φλάντζες</a></li><li><a href="#">Τσιμούχες</a></li><li><a href="#">Βίδες</a></li></ul></div>
-                            <div class="em-catcol"><h4>Λιπαντικά</h4><ul><li><a href="#">Λάδια</a></li><li><a href="#">Αντιψυκτικά</a></li></ul></div>
-                            <div class="em-catimg has-img"><img src="assets/images/hero/hero_big_4_engine.jpg" alt="Κατηγορία" loading="lazy"></div>
-                        </div>
-                    </div>
-
-                    <div class="em-panelfoot">Δεν βρήκες αυτό που ψάχνεις; Δες όλα: <a href="category.html?cat=53-kapakia">ΚΑΠΑΚΙΑ &rarr;</a></div>
-                </div>
-            </div>
+<div class="em-panel-inner">
+<div class="em-tabbody is-active">
+<div class="em-catgrid em-catgrid-7">
+<div class="em-catcol"><h4>Κορμός κινητήρα</h4><ul><li><a href="category.html?cat=38-elatiria">Ελατήρια</a></li><li><a href="category.html?cat=35-emvola">Έμβολα</a></li><li><a href="category.html?cat=48-karter">Κάρτερ</a></li><li><a href="category.html?cat=40-kouzineta">Κουζινέτα</a></li><li><a href="category.html?cat=50-μπιελες">Μπιέλες</a></li><li><a href="category.html?cat=67-blok">Μπλοκ</a></li><li><a href="category.html?cat=49-strofali">Στρόφαλοι</a></li><li><a href="category.html?cat=37-xitonia">Χιτώνια</a></li></ul></div>
+<div class="em-catcol"><h4>Κυλινδροκεφαλή</h4><ul><li><a href="category.html?cat=32-valvides">Βαλβίδες</a></li><li><a href="category.html?cat=55-vides">Βίδες</a></li><li><a href="category.html?cat=41-edres">Έδρες</a></li><li><a href="category.html?cat=44-εκκεντροφοροι">Εκκεντροφόροι</a></li><li><a href="category.html?cat=53-kapakia">Καπάκια</a></li><li><a href="category.html?cat=45-kokkorakia">Κοκοράκια</a></li><li><a href="category.html?cat=36-masouria">Μασούρια</a></li><li><a href="category.html?cat=33-odigi">Οδηγοί</a></li><li><a href="category.html?cat=60-pirofouskes">Πυρόφουσκες</a></li><li><a href="category.html?cat=51-tsimouxakia">Τσιμουχάκια</a></li><li><a href="category.html?cat=46-ostiria">Ωστήρια</a></li></ul></div>
+<div class="em-catcol"><h4>Σύστημα λίπανσης</h4><ul><li><a href="category.html?cat=42-antlies-ladiou">Αντλίες λαδιού</a></li><li><a href="category.html?cat=47-lipantika">Λιπαντικά</a></li></ul></div>
+<div class="em-catcol"><h4>Στεγανοποίηση</h4><ul><li><a href="category.html?cat=52-tapes">Τάπες</a></li><li><a href="category.html?cat=66-tsimouxes">Τσιμούχες</a></li><li><a href="category.html?cat=56-flantzes">Φλάντζες</a></li></ul></div>
+<div class="em-catcol"><h4>Σύστημα χρονισμού</h4><ul><li><a href="category.html?cat=43-set-xronismou">Σετ χρονισμού</a></li></ul></div>
+<div class="em-catcol"><h4>Αναλώσιμα</h4><ul><li><a href="category.html?cat=54-kolles">Κόλλες</a></li><li><a href="category.html?cat=62-σμυριδαλοιφες">Σμυριδαλοιφές</a></li><li><a href="category.html?cat=39-spri">Σπρέι</a></li></ul></div>
+<div class="em-catcol"><h4>Εργαλεία</h4><ul><li><a href="category.html?cat=63-ergalia">Εργαλεία</a></li></ul></div>
+<div class="em-catimg has-img"><img src="assets/images/hero/hero_big_1_technician.jpg" alt=""></div>
+</div><p class="em-catfoot">Δεν βρίσκεις αυτό που ψάχνεις; <a href="category.html">Δες όλες τις κατηγορίες →</a></p></div>
+</div></div>
 
             <!-- ================= PANEL: ΚΑΤΑΣΚΕΥΑΣΤΕΣ ================= -->
             <div class="em-panel" id="em-panel-brands">
@@ -1324,5 +1363,21 @@
     <!-- Custom script for this template -->
     <script src="assets/js/script.js"></script>
     <script src="assets/js/dark2.js"></script>
+
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search).get('cat'); if(!q) return;
+    document.querySelectorAll('.em-catcol a, .mp-col a').forEach(function(a){
+      if(a.getAttribute('href') && a.getAttribute('href').indexOf('cat='+q)>-1){ a.closest('li').classList.add('is-current'); }
+    });
+    document.addEventListener('click', function(e){
+      var a=e.target.closest('.em-catcol a, .mp-col a'); if(!a) return;
+      document.querySelectorAll('.is-current').forEach(function(li){li.classList.remove('is-current');});
+      a.closest('li').classList.add('is-current');
+    });
+  }catch(err){}
+})();
+</script>
 </body>
 </html>

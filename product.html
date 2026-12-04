@@ -24,7 +24,93 @@
         background-position:center top !important;
         background-attachment:fixed !important;
       }
-    </style>
+    .mega-products{background:#0A0C10 !important;z-index:1200 !important;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.mega-products .mp-inner{background:transparent}
+.mp-tabs{background:#0E1014}
+.mp-pane,.mp-left,.mp-cols,.mp-col{background:transparent}
+.mp-col h4{color:#F0F2F4;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.mp-col ul li a{color:#C8CDD3}
+.mp-col ul li a:hover{color:#3D93B5}
+.mp-foot{color:#878D95}
+.mp-foot a{color:#3D93B5}
+/* panel: 7 ομάδες σε περασιά + φωτό δεξιά */
+.mp-cols-7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:stretch}
+.mp-col h4{border:0;padding:0;font-size:11.5px;font-weight:700;color:#F0F2F4;margin:0 0 9px;letter-spacing:0;text-transform:none}
+.mp-col ul{list-style:none;margin:0;padding:0}
+.mp-col li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.95}
+.mp-col li a{color:#C8CDD3;text-decoration:none}
+.mp-col li a:hover{color:#3D93B5}
+.em-catcol li,.mp-col li{list-style:none !important}
+.em-catcol li::marker,.mp-col li::marker{content:none;display:none}
+
+/* --- στίχιση bullets + hover box --- */
+.em-catcol,.mp-col{padding:12px 14px !important;border-radius:8px;transition:background .16s ease,box-shadow .16s ease}
+.em-catcol h4,.mp-col h4{font-weight:800 !important;color:#FFFFFF !important;font-size:11.5px !important;line-height:1.25 !important;
+  letter-spacing:.01em;margin:0 0 12px !important;border:0 !important;padding:0 !important;text-transform:none !important}
+.em-catcol ul,.mp-col ul{list-style:none !important;margin:0 !important;padding:0 !important}
+.em-catcol li,.mp-col li{display:flex !important;align-items:flex-start;gap:9px;
+  list-style:none !important;padding:0 0 0 0 !important;margin:0 0 9px !important;
+  font-size:12px !important;line-height:1.35 !important;overflow-wrap:break-word}
+.em-catcol li::marker,.mp-col li::marker{content:none !important;display:none !important}
+.em-catcol li::before,.mp-col li::before{content:"" !important;flex:0 0 5px;width:5px;height:5px;
+  margin-top:6px;border-radius:1px;background:#3D93B5 !important;position:static !important;top:auto !important;left:auto !important}
+.em-catcol li a,.mp-col li a{color:#C9CFD6 !important;text-decoration:none;display:block}
+/* --- πλέγμα: πιο στενή φωτό, συμμετρία --- */
+.em-catgrid-7{grid-template-columns:repeat(7,minmax(0,1fr)) 230px !important;gap:8px !important;align-items:stretch !important}
+.mp-cols-7{grid-template-columns:repeat(7,minmax(0,1fr)) !important;gap:10px !important}
+.mp-media{margin-left:14px}
+
+/* hover: πιο σκούρο & διαφανές */
+/* ενεργή υποκατηγορία (μετά το click) */
+.em-catcol li.is-current,.mp-col li.is-current{background:rgba(87,178,213,.22);border-radius:6px}
+.em-catcol li.is-current a,.mp-col li.is-current a{color:#FFFFFF !important;font-weight:600}
+.em-catcol li.is-current::before,.mp-col li.is-current::before{background:#7FD3F5 !important}
+
+/* ίδιο ύψος τίτλου σε όλες τις στήλες -> περασιά στα bullets */
+.em-catcol h4,.mp-col h4{min-height:30px;display:flex;align-items:flex-end}
+/* χωρίς τετράγωνο focus στο μενού */
+.site-header .nav-link:focus,.site-header .nav-link:focus-visible{outline:none !important;box-shadow:none !important;border:0 !important}
+.em-nav a:focus,.em-nav a:focus-visible{outline:none !important}
+
+/* --- «template» κουτί ανά κατηγορία --- */
+.em-catcol,.mp-col{background:rgba(17,29,54,.92) !important;border:1px solid rgba(64,96,148,.35) !important;
+  border-radius:10px !important;padding:12px 10px !important;box-shadow:0 8px 22px -18px rgba(0,0,0,.9)}
+.em-catcol h4,.mp-col h4{font-size:13.5px !important;font-weight:800 !important;line-height:1.2 !important;
+  min-height:34px;display:flex;align-items:flex-end;color:#fff !important;margin:0 0 10px !important;
+  padding:0 2px 8px !important;border-bottom:1px solid rgba(255,255,255,.08) !important}
+.em-catcol li,.mp-col li{margin:0 -10px !important;padding:6px 10px !important;border-radius:5px;
+  font-size:12.5px !important;transition:background .13s ease}
+.em-catcol li:hover,.mp-col li:hover{background:#2F5AD6 !important}
+.em-catcol li:hover a,.mp-col li:hover a{color:#fff !important}
+.em-catcol li:hover::before,.mp-col li:hover::before{background:#fff !important}
+.em-catcol li.is-current,.mp-col li.is-current{background:#3E6BEA !important}
+.em-catcol li.is-current a,.mp-col li.is-current a{color:#fff !important;font-weight:600}
+.em-catcol li.is-current::before,.mp-col li.is-current::before{background:#fff !important}
+.em-panel-inner{padding-bottom:18px}
+.mega-products .mp-inner{padding-bottom:18px}
+.em-catfoot,.mp-foot{margin-top:16px !important}
+
+/* === εφέ όπως το auril: γέμισμα γραμμής από αριστερά + fade panel === */
+.em-catcol li,.mp-col li{position:relative;overflow:hidden;isolation:isolate}
+.em-catcol li::after,.mp-col li::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;
+  background:#2F5AD6;transition:width .2s ease-in-out;z-index:-1;border-radius:5px}
+.em-catcol li:hover::after,.mp-col li:hover::after{width:100%}
+.em-catcol li.is-current::after,.mp-col li.is-current::after{width:100%;background:#3E6BEA}
+.em-catcol li:hover,.mp-col li:hover{background:transparent !important}
+.em-catcol li.is-current,.mp-col li.is-current{background:transparent !important}
+/* λεπτοί διαχωριστές */
+.em-catcol li:not(:last-child),.mp-col li:not(:last-child){border-bottom:1px solid rgba(255,255,255,.07)}
+/* fade-in του panel */
+/* top-level: γέμισμα από πάνω */
+.em-nav a,.site-header .main-nav .nav-link{position:relative;z-index:1}
+.em-nav a::before,.site-header .main-nav .nav-link::before{content:"";position:absolute;left:-8px;right:-8px;top:-4px;
+  height:0;background:#1B4FB8;border-radius:4px;transition:height .2s ease-in-out;z-index:-1}
+.em-nav a:hover::before,.site-header .main-nav .nav-link:hover::before{height:calc(100% + 8px)}
+
+/* χωρίς κουτί στις κατηγορίες — μένει μόνο το hover της γραμμής */
+.em-catcol,.mp-col{background:transparent !important;border:0 !important;box-shadow:none !important;
+  border-radius:0 !important;padding:0 8px !important}
+</style>
     <!-- Σκούρο πέπλο πίσω από το περιεχόμενο (ανάδειξη κειμένων/πλαισίων) -->
     <style id="dark-veil">
       html{background:#000308}
@@ -39,28 +125,120 @@
       header,main,footer,.site-header{position:relative;z-index:1}
     </style>
     <link href="assets/css/v3-fonts.css" rel="stylesheet"><!-- Ubuntu παντού -->
+<style id="v5-shared-css">
+/* ===== V5 / index — διορθώσεις header & hero (μόνο index) ===== */
+.em-header-inner{display:block !important;padding:0}
+.em-topbar{display:flex;align-items:center;gap:26px;padding:14px 0}
+.em-topbar .em-logo{flex:0 0 auto}
+.em-topbar .em-search{flex:1 1 auto;max-width:none;margin:0}
+.em-topbar .em-actions{margin-left:auto;flex:0 0 auto}
+.em-navrow{border-top:1px solid rgba(255,255,255,.08);padding:8px 0}
+.em-navrow .em-nav{display:flex;align-items:center;gap:30px;margin:0;padding:0;list-style:none}
+.em-navrow .em-nav a,.em-navrow .em-nav button{font-size:14px;letter-spacing:.02em;background:none;border:0;color:inherit;cursor:pointer}
+/* DEV: κρυμμένο κουμπί «Προϊόντα» — μένει στο DOM ως τοποθέτηση */
+.em-hide-dev{display:none !important}
+/* hero στο μισό ύψος (690px -> 345px) */
+.em-hero{height:345px !important;min-height:0 !important;max-height:345px !important}
+.em-hero-copy h1{font-size:38px !important;margin-bottom:12px !important}
+.em-hero-copy p{margin-bottom:0 !important;font-size:16px !important}
+/* ===== Κατασκευαστές (συμπαγές πλέγμα) ===== */
+.em-mf{display:block !important;width:100%;
+  padding:28px 0;margin:64px 0;
+  background:linear-gradient(180deg,rgba(2,4,8,.62),rgba(2,4,8,.42));
+  border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.em-mf>.container{width:100%}
+.em-mf-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.em-mf-title{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0;color:var(--em-text)}
+.em-mf-title span{font-size:13px;font-weight:500;color:var(--em-muted);margin-left:6px}
+.em-mf-all{font-size:13px;color:var(--em-accent);white-space:nowrap}
+/* 17 στήλες = 68 λογότυπα σε 4 σειρές, ευθυγραμμισμένα με τη στήλη κατηγοριών (L/R του container) */
+.em-mf-grid{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:6px;width:100%;max-width:100%}
+.em-mf-item{display:flex;align-items:center;justify-content:center;height:34px;padding:3px 4px;
+  border:1px solid rgba(255,255,255,.05);border-radius:6px;background:transparent;transition:.18s}
+.em-mf-item img{max-width:100%;max-height:100%;object-fit:contain;
+  filter:grayscale(1) brightness(1.6);opacity:.55;transition:.18s}
+.em-mf-item:hover{border-color:rgba(2,180,252,.45);background:rgba(2,180,252,.06)}
+.em-mf-item:hover img{filter:none;opacity:1}
+@media (max-width:1200px){ .em-mf-grid{grid-template-columns:repeat(12,minmax(0,1fr))} }
+@media (max-width:900px){ .em-mf-grid{grid-template-columns:repeat(9,minmax(0,1fr))} .em-mf-item{height:32px} }
+@media (max-width:640px){ .em-mf{padding:24px 0 0;overflow:hidden}
+  .em-mf-grid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:5px;width:100%}
+  .em-mf-item{height:34px;padding:4px 5px;border-radius:6px} .em-mf-title{font-size:18px} .em-mf-all{display:none} }
+/* DEV: κρύβει το CTA του hero — σβήσε αυτόν τον κανόνα για να εμφανιστεί */
+.em-hero-btn--hidden{display:none !important}
+@media (max-width:640px){
+  .em-hero{height:380px !important;max-height:380px !important}
+  .em-hero-copy{padding-right:18px}
+  .em-hero-copy h1{font-size:25px !important;line-height:1.22 !important}
+  .em-hero-copy p{font-size:13.5px !important;line-height:1.45 !important;max-width:100% !important;margin:0 !important}
+  .em-navrow .em-nav{gap:16px}
+  .em-navrow .em-nav a{font-size:13px}
+}
+
+/* --- προσαρμογή για category/product (δεν φορτώνουν dark2.css) --- */
+.site-header,.em-mf,.em-banners{
+  --em-line:rgba(255,255,255,.08); --em-line-2:rgba(255,255,255,.18);
+  --em-text:#F2F3F5; --em-muted:#9AA0A8; --em-accent:#2E7D9A; --em-accent-h:#3A95B5;
+}
+.em-banners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:64px 0 0}
+.em-banner img{width:100%;height:auto;display:block;border-radius:10px}
+@media (max-width:900px){ .em-banners{grid-template-columns:1fr;margin-top:40px} }
+
+/* --- header σε δύο σειρές (όπως το index) --- */
+.site-header .header-row--top{display:flex;align-items:center;gap:26px;padding:14px 0}
+.site-header .header-row--top .header-logo{flex:0 0 auto}
+.site-header .header-row--top .header-logo img{width:118px;height:auto}
+.site-header .header-row--top .header-search{flex:1 1 auto;max-width:none;margin:0}
+.site-header .header-row--top .header-icons{margin-left:auto;flex:0 0 auto}
+.site-header .header-row--nav{border-top:1px solid rgba(255,255,255,.08);padding:8px 0}
+.site-header .header-row--nav .main-nav{margin:0;gap:30px}
+.site-header .header-row--nav .nav-link{font-size:14px}
+@media (max-width:900px){
+  .site-header .header-row--top{gap:14px;padding:10px 0}
+  .site-header .header-row--nav{padding:6px 0}
+  .site-header .header-row--nav .main-nav{gap:18px}
+}
+</style>
+<style id="align-index">
+/* ===== Ευθυγράμμιση με index: header, hero, αποστάσεις, χρώματα ===== */
+.site-header{background:rgba(8,9,11,.97) !important;border-bottom:1px solid #1C2026 !important}
+.site-header .container{max-width:1240px}
+.site-header .header-row--top{min-height:72px;height:72px;padding:0;gap:28px}
+.site-header .header-row--nav{min-height:43px;height:43px;padding:0;border-top:1px solid #1C2026;background:transparent}
+.site-header .header-row--top .header-logo img{width:126px;height:auto}
+.site-header .main-nav .nav-link{font-size:14px;font-weight:600;color:#F0F2F4}
+.site-header .main-nav .nav-link::after{background:#3D93B5}
+.site-header .main-nav{gap:26px}
+
+/* search: ίδιο pill με το index */
+.header-search .search-wrap{height:44px;border-radius:8px;border:1px solid #242A31;background:#0B0D10;display:flex;align-items:center;padding:0 14px}
+.header-search input{height:44px;background:transparent;border:0;color:#F0F2F4;font-size:13.5px;padding:0 0 0 28px}
+.header-search .bi{color:#878D95;font-size:14px;left:14px}
+.header-search input::placeholder{color:#878D95}
+
+/* εικονίδια */
+.site-header .icon-btn{color:#F0F2F4}
+.site-header .icon-btn:hover{color:#3D93B5}
+
+/* hero: ίδιο σκούρο πέπλο και τίτλος */
+.cat-hero::after{background:linear-gradient(90deg,rgba(4,5,7,.78) 0%,rgba(4,5,7,.56) 30%,rgba(4,5,7,.22) 58%,rgba(4,5,7,0) 86%) !important}
+.cat-hero__title{font-size:38px !important;font-weight:700 !important;line-height:1.14 !important}
+.cat-hero{min-height:345px !important;border-bottom:1px solid #1C2026 !important}
+.pv-hero,.pv-hero__title{font-size:38px}
+
+/* ίδια απόσταση μετά το hero όπως το index (464 - 345 = 119) */
+.cat-body{padding-top:44px !important}
+</style>
 </head>
 <body class="page-product">
 
 <!-- HEADER v2 — κοινό σε όλες τις σελίδες (αντιγράφεται αυτούσιο από partials/header.html) -->
 <header class="site-header">
   <div class="container">
-    <div class="header-row">
+        <div class="header-row header-row--top">
       <a href="index.html" class="header-logo" aria-label="Malliris.gr — Αρχική">
-        <img src="assets/img/shop/logo/logo-malliris-v2.png" alt="Malliris.gr">
+        <img src="assets/images/em/em-logo.png" alt="EM — moving forward">
       </a>
-
-      <nav class="main-nav" aria-label="Κύριο μενού">
-        <button type="button" class="nav-link nav-trigger" data-mega="products"
-                aria-expanded="false" aria-controls="megaProducts">
-          Προϊόντα <i class="bi bi-chevron-down"></i>
-        </button>
-        <a href="#" class="nav-link">Η Εταιρεία</a>
-        <button type="button" class="nav-trigger" data-mega="brands" aria-expanded="false" aria-controls="megaBrands">
-          Κατασκευαστές <i class="bi bi-chevron-down"></i>
-        </button>
-        <a href="#" class="nav-link">Επικοινωνία</a>
-      </nav>
 
       <form class="header-search" role="search" onsubmit="return false;">
         <div class="search-wrap">
@@ -78,160 +256,31 @@
         </button>
       </div>
     </div>
-  </div>
+
+    <div class="header-row header-row--nav">
+      <nav class="main-nav" aria-label="Κύριο μενού">
+        <a href="#" class="nav-link">Η Εταιρεία</a>
+        <a href="category.html" class="nav-link" data-mega="products" aria-expanded="false">Κατηγορίες</a>
+        <a href="#" class="nav-link">Επικοινωνία</a>
+      </nav>
+    </div>
 
   <!-- MEGA-MENU «ΠΡΟΪΟΝΤΑ» — ένα component, ανοίγει από το nav και από το κουμπί δεξιά -->
   <div class="mega-products" id="megaProducts">
-    <div class="mp-inner">
-      <div class="mp-tabs" role="tablist">
-            <button class="mp-tab is-active" type="button" role="tab" data-tab="kapakia" aria-selected="true">Καπάκια &amp; Κεφαλή</button>
-            <button class="mp-tab" type="button" role="tab" data-tab="kinoumena" aria-selected="false">Κινούμενα Μέρη</button>
-            <button class="mp-tab" type="button" role="tab" data-tab="xronismos" aria-selected="false">Χρονισμός &amp; Λίπανση</button>
-            <button class="mp-tab" type="button" role="tab" data-tab="ergaleia" aria-selected="false">Εργαλεία &amp; Αναλώσιμα</button>
-      </div>
-        <div class="mp-pane is-active" data-pane="kapakia" role="tabpanel">
-          <div class="mp-left">
-            <div class="mp-cols">
-                <div class="mp-col">
-                  <h4>Κεφαλή κινητήρα</h4>
-                  <ul>
-                    <li><a href="category.html?cat=53-kapakia">ΚΑΠΑΚΙΑ</a></li>
-                    <li><a href="category.html?cat=32-valvides">ΒΑΛΒΙΔΕΣ</a></li>
-                    <li><a href="category.html?cat=38-elatiria">ΕΛΑΤΗΡΙΑ</a></li>
-                  </ul>
-                </div>
-                <div class="mp-col">
-                  <h4>Βαλβιδικός μηχανισμός</h4>
-                  <ul>
-                    <li><a href="category.html?cat=46-ostiria">ΩΣΤΗΡΙΑ</a></li>
-                    <li><a href="category.html?cat=33-odigi">ΟΔΗΓΟΙ</a></li>
-                  </ul>
-                </div>
-                <div class="mp-col">
-                  <h4>Στεγάνωση κεφαλής</h4>
-                  <ul>
-                    <li><a href="category.html?cat=51-tsimouxakia">ΤΣΙΜΟΥΧΑΚΙΑ</a></li>
-                    <li><a href="category.html?cat=56-flantzes">ΦΛΑΝΤΖΕΣ</a></li>
-                  </ul>
-                </div>
-            </div>
-            <p class="mp-foot">Δεν βρίσκεις αυτό που ψάχνεις; <a href="category.html?cat=53-kapakia">Δες όλα: ΚΑΠΑΚΙΑ <i class="bi bi-arrow-right"></i></a></p>
-          </div>
-          <div class="mp-media">
-            <!-- ΦΩΤΟΓΡΑΦΙΑ ΚΑΤΗΓΟΡΙΑΣ «kapakia» — για αντικατάσταση: βάλε <img src="assets/img/shop/categories/kapakia.jpg" alt="">
-                 σε διαστάσεις 430×640 και σβήσε το div.mp-ph από κάτω. -->
-            <img class="mp-img" src="" alt="CATEGORY IMAGE — 430×640" aria-hidden="true">
-            <div class="mp-ph">CATEGORY IMAGE — 430×640</div>
-          </div>
-        </div>
-        <div class="mp-pane" data-pane="kinoumena" role="tabpanel">
-          <div class="mp-left">
-            <div class="mp-cols">
-                <div class="mp-col">
-                  <h4>Πιστόνια &amp; χιτώνια</h4>
-                  <ul>
-                    <li><a href="category.html?cat=35-emvola">ΕΜΒΟΛΑ</a></li>
-                    <li><a href="category.html?cat=37-xitonia">ΧΙΤΩΝΙΑ</a></li>
-                  </ul>
-                </div>
-                <div class="mp-col">
-                  <h4>Διωστήρες &amp; έδρανα</h4>
-                  <ul>
-                    <li><a href="category.html?cat=50-μπιελες">ΜΠΙΕΛΕΣ</a></li>
-                    <li><a href="category.html?cat=40-kouzineta">ΚΟΥΖΙΝΕΤΑ</a></li>
-                    <li><a href="category.html?cat=41-edres">ΕΔΡΕΣ</a></li>
-                  </ul>
-                </div>
-                <div class="mp-col">
-                  <h4>Στρόφαλος &amp; μπλοκ</h4>
-                  <ul>
-                    <li><a href="category.html?cat=49-strofali">ΣΤΡΟΦΑΛΟΙ</a></li>
-                    <li><a href="category.html?cat=67-blok">ΜΠΛΟΚ</a></li>
-                  </ul>
-                </div>
-            </div>
-            <p class="mp-foot">Δεν βρίσκεις αυτό που ψάχνεις; <a href="category.html?cat=35-emvola">Δες όλα: ΕΜΒΟΛΑ <i class="bi bi-arrow-right"></i></a></p>
-          </div>
-          <div class="mp-media">
-            <!-- ΦΩΤΟΓΡΑΦΙΑ ΚΑΤΗΓΟΡΙΑΣ «kinoumena» — για αντικατάσταση: βάλε <img src="assets/img/shop/categories/kinoumena.jpg" alt="">
-                 σε διαστάσεις 430×640 και σβήσε το div.mp-ph από κάτω. -->
-            <img class="mp-img" src="" alt="CATEGORY IMAGE — 430×640" aria-hidden="true">
-            <div class="mp-ph">CATEGORY IMAGE — 430×640</div>
-          </div>
-        </div>
-        <div class="mp-pane" data-pane="xronismos" role="tabpanel">
-          <div class="mp-left">
-            <div class="mp-cols">
-                <div class="mp-col">
-                  <h4>Χρονισμός</h4>
-                  <ul>
-                    <li><a href="category.html?cat=44-εκκεντροφοροι">ΕΚΚΕΝΤΡΟΦΟΡΟΙ</a></li>
-                    <li><a href="category.html?cat=43-set-xronismou">ΣΕΤ ΧΡΟΝΙΣΜΟΥ</a></li>
-                    <li><a href="category.html?cat=36-masouria">ΜΑΣΟΥΡΙΑ</a></li>
-                  </ul>
-                </div>
-                <div class="mp-col">
-                  <h4>Λίπανση</h4>
-                  <ul>
-                    <li><a href="category.html?cat=42-antlies-ladiou">ΑΝΤΛΙΕΣ ΛΑΔΙΟΥ</a></li>
-                    <li><a href="category.html?cat=48-karter">ΚΑΡΤΕΡ</a></li>
-                  </ul>
-                </div>
-                <div class="mp-col">
-                  <h4>Κάρτερ &amp; στεγάνωση</h4>
-                  <ul>
-                    <li><a href="category.html?cat=52-tapes">ΤΑΠΕΣ</a></li>
-                    <li><a href="category.html?cat=60-pirofouskes">ΠΥΡΟΦΟΥΣΚΕΣ</a></li>
-                  </ul>
-                </div>
-            </div>
-            <p class="mp-foot">Δεν βρίσκεις αυτό που ψάχνεις; <a href="category.html?cat=44-εκκεντροφοροι">Δες όλα: ΕΚΚΕΝΤΡΟΦΟΡΟΙ <i class="bi bi-arrow-right"></i></a></p>
-          </div>
-          <div class="mp-media">
-            <!-- ΦΩΤΟΓΡΑΦΙΑ ΚΑΤΗΓΟΡΙΑΣ «xronismos» — για αντικατάσταση: βάλε <img src="assets/img/shop/categories/xronismos.jpg" alt="">
-                 σε διαστάσεις 430×640 και σβήσε το div.mp-ph από κάτω. -->
-            <img class="mp-img" src="" alt="CATEGORY IMAGE — 430×640" aria-hidden="true">
-            <div class="mp-ph">CATEGORY IMAGE — 430×640</div>
-          </div>
-        </div>
-        <div class="mp-pane" data-pane="ergaleia" role="tabpanel">
-          <div class="mp-left">
-            <div class="mp-cols">
-                <div class="mp-col">
-                  <h4>Εργαλεία &amp; συνδετικά</h4>
-                  <ul>
-                    <li><a href="category.html?cat=63-ergalia">ΕΡΓΑΛΕΙΑ</a></li>
-                    <li><a href="category.html?cat=55-vides">ΒΙΔΕΣ</a></li>
-                    <li><a href="category.html?cat=66-tsimouxes">ΤΣΙΜΟΥΧΕΣ</a></li>
-                    <li><a href="category.html?cat=45-kokkorakia">ΚΟΚΚΟΡΑΚΙΑ</a></li>
-                  </ul>
-                </div>
-                <div class="mp-col">
-                  <h4>Χημικά &amp; κόλλες</h4>
-                  <ul>
-                    <li><a href="category.html?cat=54-kolles">ΚΟΛΛΕΣ</a></li>
-                    <li><a href="category.html?cat=62-σμυριδαλοιφες">ΣΜΥΡΙΔΑΛΟΙΦΕΣ</a></li>
-                  </ul>
-                </div>
-                <div class="mp-col">
-                  <h4>Σπρέι &amp; λιπαντικά</h4>
-                  <ul>
-                    <li><a href="category.html?cat=39-spri">ΣΠΡΕΙ</a></li>
-                    <li><a href="category.html?cat=47-lipantika">ΛΙΠΑΝΤΙΚΑ</a></li>
-                  </ul>
-                </div>
-            </div>
-            <p class="mp-foot">Δεν βρίσκεις αυτό που ψάχνεις; <a href="category.html?cat=63-ergalia">Δες όλα: ΕΡΓΑΛΕΙΑ <i class="bi bi-arrow-right"></i></a></p>
-          </div>
-          <div class="mp-media">
-            <!-- ΦΩΤΟΓΡΑΦΙΑ ΚΑΤΗΓΟΡΙΑΣ «ergaleia» — για αντικατάσταση: βάλε <img src="assets/img/shop/categories/ergaleia.jpg" alt="">
-                 σε διαστάσεις 430×640 και σβήσε το div.mp-ph από κάτω. -->
-            <img class="mp-img" src="" alt="CATEGORY IMAGE — 430×640" aria-hidden="true">
-            <div class="mp-ph">CATEGORY IMAGE — 430×640</div>
-          </div>
-        </div>
-    </div>
-  </div>
+<div class="mp-inner">
+<div class="mp-pane is-active" role="tabpanel">
+<div class="mp-left">
+<div class="mp-cols mp-cols-7">
+<div class="mp-col"><h4>Κορμός κινητήρα</h4><ul><li><a href="category.html?cat=38-elatiria">Ελατήρια</a></li><li><a href="category.html?cat=35-emvola">Έμβολα</a></li><li><a href="category.html?cat=48-karter">Κάρτερ</a></li><li><a href="category.html?cat=40-kouzineta">Κουζινέτα</a></li><li><a href="category.html?cat=50-μπιελες">Μπιέλες</a></li><li><a href="category.html?cat=67-blok">Μπλοκ</a></li><li><a href="category.html?cat=49-strofali">Στρόφαλοι</a></li><li><a href="category.html?cat=37-xitonia">Χιτώνια</a></li></ul></div>
+<div class="mp-col"><h4>Κυλινδροκεφαλή</h4><ul><li><a href="category.html?cat=32-valvides">Βαλβίδες</a></li><li><a href="category.html?cat=55-vides">Βίδες</a></li><li><a href="category.html?cat=41-edres">Έδρες</a></li><li><a href="category.html?cat=44-εκκεντροφοροι">Εκκεντροφόροι</a></li><li><a href="category.html?cat=53-kapakia">Καπάκια</a></li><li><a href="category.html?cat=45-kokkorakia">Κοκοράκια</a></li><li><a href="category.html?cat=36-masouria">Μασούρια</a></li><li><a href="category.html?cat=33-odigi">Οδηγοί</a></li><li><a href="category.html?cat=60-pirofouskes">Πυρόφουσκες</a></li><li><a href="category.html?cat=51-tsimouxakia">Τσιμουχάκια</a></li><li><a href="category.html?cat=46-ostiria">Ωστήρια</a></li></ul></div>
+<div class="mp-col"><h4>Σύστημα λίπανσης</h4><ul><li><a href="category.html?cat=42-antlies-ladiou">Αντλίες λαδιού</a></li><li><a href="category.html?cat=47-lipantika">Λιπαντικά</a></li></ul></div>
+<div class="mp-col"><h4>Στεγανοποίηση</h4><ul><li><a href="category.html?cat=52-tapes">Τάπες</a></li><li><a href="category.html?cat=66-tsimouxes">Τσιμούχες</a></li><li><a href="category.html?cat=56-flantzes">Φλάντζες</a></li></ul></div>
+<div class="mp-col"><h4>Σύστημα χρονισμού</h4><ul><li><a href="category.html?cat=43-set-xronismou">Σετ χρονισμού</a></li></ul></div>
+<div class="mp-col"><h4>Αναλώσιμα</h4><ul><li><a href="category.html?cat=54-kolles">Κόλλες</a></li><li><a href="category.html?cat=62-σμυριδαλοιφες">Σμυριδαλοιφές</a></li><li><a href="category.html?cat=39-spri">Σπρέι</a></li></ul></div>
+<div class="mp-col"><h4>Εργαλεία</h4><ul><li><a href="category.html?cat=63-ergalia">Εργαλεία</a></li></ul></div>
+</div><p class="mp-foot">Δεν βρίσκεις αυτό που ψάχνεις; <a href="category.html">Δες όλες τις κατηγορίες <i class="bi bi-arrow-right"></i></a></p></div>
+<div class="mp-media"><img class="mp-img" src="assets/images/hero/hero_big_1_technician.jpg" alt=""></div>
+</div></div></div>
 
   <!-- MEGA-MENU «ΚΑΤΑΣΚΕΥΑΣΤΕΣ» — όλα τα λογότυπα του project -->
   <div class="mega-brands" id="megaBrands">
@@ -891,38 +940,98 @@
     </div>
   </section>
 
+<!-- ============ ΚΑΤΑΣΚΕΥΑΣΤΕΣ (V5) ============ -->
+                <section class="em-mf" aria-labelledby="em-brands-title">
+                <div class="container">
+<div class="em-mf-head">
+                    <h2 class="em-mf-title" id="em-mf-title">Κατασκευαστές <span>(68)</span></h2>
+                    <a class="em-mf-all" href="#">Όλοι οι κατασκευαστές &rarr;</a>
+                </div>
+                <div class="em-mf-grid">
+                        <a class="em-mf-item" href="#" title="ACL RACE"><img src="assets/images/brands/_alpha/acl-race.webp" alt="ACL RACE" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="ACL"><img src="assets/images/brands/_alpha/acl.webp" alt="ACL" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="AISIN"><img src="assets/images/brands/_alpha/aisin.webp" alt="AISIN" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="AJUSA"><img src="assets/images/brands/_alpha/ajusa.webp" alt="AJUSA" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="AMC"><img src="assets/images/brands/_alpha/amc.webp" alt="AMC" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="ART"><img src="assets/images/brands/_alpha/art.webp" alt="ART" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="ATHENA"><img src="assets/images/brands/_alpha/athena.webp" alt="ATHENA" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="BGA"><img src="assets/images/brands/_alpha/bga.webp" alt="BGA" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="BILSTEIN"><img src="assets/images/brands/_alpha/bilstein.webp" alt="BILSTEIN" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="BLUEPRINT"><img src="assets/images/brands/_alpha/blueprint.webp" alt="BLUEPRINT" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="CASTROL"><img src="assets/images/brands/_alpha/castrol.webp" alt="CASTROL" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="CHINA"><img src="assets/images/brands/_alpha/china.webp" alt="CHINA" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="DAIDO"><img src="assets/images/brands/_alpha/daido.webp" alt="DAIDO" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="DENSO"><img src="assets/images/brands/_alpha/denso.webp" alt="DENSO" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="DOKURO"><img src="assets/images/brands/_alpha/dokuro.webp" alt="DOKURO" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="ELRING"><img src="assets/images/brands/_alpha/elring.webp" alt="ELRING" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="ERISTIC"><img src="assets/images/brands/_alpha/eristic.webp" alt="ERISTIC" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="FAI"><img src="assets/images/brands/_alpha/fai.webp" alt="FAI" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="FEBI INA"><img src="assets/images/brands/_alpha/febi-ina.webp" alt="FEBI INA" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="FEBI"><img src="assets/images/brands/_alpha/febi.webp" alt="FEBI" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="FRECCIA"><img src="assets/images/brands/_alpha/freccia.webp" alt="FRECCIA" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="FUJI"><img src="assets/images/brands/_alpha/fuji.webp" alt="FUJI" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="GENMOT"><img src="assets/images/brands/_alpha/genmot.webp" alt="GENMOT" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="GLASER"><img src="assets/images/brands/_alpha/glaser.webp" alt="GLASER" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="GLYCO"><img src="assets/images/brands/_alpha/glyco.webp" alt="GLYCO" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="HASTINGS"><img src="assets/images/brands/_alpha/hastings.webp" alt="HASTINGS" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="HEPOLITE"><img src="assets/images/brands/_alpha/hepolite.webp" alt="HEPOLITE" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="ILLINOIS"><img src="assets/images/brands/_alpha/illinois.webp" alt="ILLINOIS" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="INA"><img src="assets/images/brands/_alpha/ina.webp" alt="INA" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="IVAM"><img src="assets/images/brands/_alpha/ivam.webp" alt="IVAM" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="JCC"><img src="assets/images/brands/_alpha/jcc.webp" alt="JCC" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="KACO"><img src="assets/images/brands/_alpha/kaco.webp" alt="KACO" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="KIBI"><img src="assets/images/brands/_alpha/kibi.webp" alt="KIBI" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="KING RACE"><img src="assets/images/brands/_alpha/king-race.webp" alt="KING RACE" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="KING"><img src="assets/images/brands/_alpha/king.webp" alt="KING" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="KIWI"><img src="assets/images/brands/_alpha/kiwi.webp" alt="KIWI" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="KOLBENSCHMIDT"><img src="assets/images/brands/_alpha/kolbenschmidt.webp" alt="KOLBENSCHMIDT" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="MANDO"><img src="assets/images/brands/_alpha/mando.webp" alt="MANDO" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="MAZDA"><img src="assets/images/brands/_alpha/mazda.webp" alt="MAZDA" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="MERCEDES"><img src="assets/images/brands/_alpha/mercedes.webp" alt="MERCEDES" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="METALCAUCHO"><img src="assets/images/brands/_alpha/metalcaucho.webp" alt="METALCAUCHO" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="MITSUBISHI"><img src="assets/images/brands/_alpha/mitsubishi.webp" alt="MITSUBISHI" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="MORRIS"><img src="assets/images/brands/_alpha/morris.webp" alt="MORRIS" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="MULLER"><img src="assets/images/brands/_alpha/muller.webp" alt="MULLER" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="NDC"><img src="assets/images/brands/_alpha/ndc.webp" alt="NDC" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="NGK"><img src="assets/images/brands/_alpha/ngk.webp" alt="NGK" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="NPR RACE"><img src="assets/images/brands/_alpha/npr-race.webp" alt="NPR RACE" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="NPR"><img src="assets/images/brands/_alpha/npr.webp" alt="NPR" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="OPEL"><img src="assets/images/brands/_alpha/opel.webp" alt="OPEL" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="OSK"><img src="assets/images/brands/_alpha/osk.webp" alt="OSK" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="PARAUT"><img src="assets/images/brands/_alpha/paraut.webp" alt="PARAUT" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="PAYEN"><img src="assets/images/brands/_alpha/payen.webp" alt="PAYEN" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="PERMATEX"><img src="assets/images/brands/_alpha/permatex.webp" alt="PERMATEX" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="PIERBURG"><img src="assets/images/brands/_alpha/pierburg.webp" alt="PIERBURG" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="REINZ"><img src="assets/images/brands/_alpha/reinz.webp" alt="REINZ" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="SACHS"><img src="assets/images/brands/_alpha/sachs.webp" alt="SACHS" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="SKF"><img src="assets/images/brands/_alpha/skf.webp" alt="SKF" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="SMY"><img src="assets/images/brands/_alpha/smy.webp" alt="SMY" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="SONNE"><img src="assets/images/brands/_alpha/sonne.webp" alt="SONNE" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="STONE"><img src="assets/images/brands/_alpha/stone.webp" alt="STONE" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="TAIHO"><img src="assets/images/brands/_alpha/taiho.webp" alt="TAIHO" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="TEIKIN"><img src="assets/images/brands/_alpha/teikin.webp" alt="TEIKIN" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="TEXTAR"><img src="assets/images/brands/_alpha/textar.webp" alt="TEXTAR" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="TOTO"><img src="assets/images/brands/_alpha/toto.webp" alt="TOTO" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="TOYOTA"><img src="assets/images/brands/_alpha/toyota.webp" alt="TOYOTA" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="TP"><img src="assets/images/brands/_alpha/tp.webp" alt="TP" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="TRW"><img src="assets/images/brands/_alpha/trw.webp" alt="TRW" loading="lazy"></a>
+                        <a class="em-mf-item" href="#" title="TTO"><img src="assets/images/brands/_alpha/tto.webp" alt="TTO" loading="lazy"></a>
+                </div>
+                </div>
+            </section>
+
+<!-- 3 μπάντες (V5: μετακινήθηκαν πριν το footer) -->
+        <div class="container">
+            <div class="em-banners">
+                <div class="em-banner"><img src="assets/images/banners/small_1_delivery.jpg" alt="Άμεση αποστολή στο χώρο σου"></div>
+                <div class="em-banner"><img src="assets/images/banners/small_2_service.jpg" alt="Τηλεφωνική εξυπηρέτηση 210 3472222"></div>
+                <div class="em-banner"><img src="assets/images/banners/small_1_delivery.jpg" alt="Άμεση αποστολή στο χώρο σου"></div>
+            </div>
+        </div>
+
 </main>
 
-    <div class="container">
-      <div class="info-banners">
-        <div class="info-banner">
-          <div class="ph">BANNER — 426×128</div>
-          <div class="ib-body">
-            <span class="ib-icon"><i class="bi bi-truck"></i></span>
-            <h3>Άμεση αποστολή στο χώρο σου</h3>
-            <p>Παράδοση σε όλη την Ελλάδα με courier</p>
-          </div>
-        </div>
-        <div class="info-banner">
-          <div class="ph">BANNER — 426×128</div>
-          <div class="ib-body">
-            <span class="ib-icon"><i class="bi bi-telephone"></i></span>
-            <h3>Τηλεφωνική εξυπηρέτηση 210 3472222</h3>
-            <p>Δευτέρα-Παρασκευή, 08:00-17:00</p>
-          </div>
-        </div>
-        <div class="info-banner">
-          <div class="ph">BANNER — 426×128</div>
-          <div class="ib-body">
-            <span class="ib-icon"><i class="bi bi-award"></i></span>
-            <h3>50 χρόνια εμπειρίας στα ανταλλακτικά</h3>
-            <p>Από το 1974 δίπλα στους τεχνικούς</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-<!-- FOOTER — κοινό σε όλες τις σελίδες (αντιγράφεται αυτούσιο από partials/footer.html) -->
+    <!-- FOOTER — κοινό σε όλες τις σελίδες (αντιγράφεται αυτούσιο από partials/footer.html) -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-main">
@@ -982,5 +1091,21 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/shop-main.js"></script>
+
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search).get('cat'); if(!q) return;
+    document.querySelectorAll('.em-catcol a, .mp-col a').forEach(function(a){
+      if(a.getAttribute('href') && a.getAttribute('href').indexOf('cat='+q)>-1){ a.closest('li').classList.add('is-current'); }
+    });
+    document.addEventListener('click', function(e){
+      var a=e.target.closest('.em-catcol a, .mp-col a'); if(!a) return;
+      document.querySelectorAll('.is-current').forEach(function(li){li.classList.remove('is-current');});
+      a.closest('li').classList.add('is-current');
+    });
+  }catch(err){}
+})();
+</script>
 </body>
 </html>
