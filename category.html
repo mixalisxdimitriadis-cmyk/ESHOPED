@@ -108,6 +108,10 @@
 /* χωρίς κουτί στις κατηγορίες — μένει μόνο το hover της γραμμής */
 .em-catcol,.mp-col{background:transparent !important;border:0 !important;box-shadow:none !important;
   border-radius:0 !important;padding:0 8px !important}
+.site-header{position:relative;z-index:2000 !important}
+#header{z-index:2000 !important}
+
+.em-catcol h4,.mp-col h4{font-size:12.5px !important;overflow-wrap:break-word;hyphens:none}
 </style>
     <!-- Σκούρο πέπλο πίσω από το περιεχόμενο (ανάδειξη κειμένων/πλαισίων) -->
     <style id="dark-veil">
@@ -129,10 +133,14 @@
         background-position:center center !important;
         background-size:cover !important;      /* γεμίζει αριστερά-δεξιά */
         background-repeat:no-repeat !important;
-        filter:brightness(1.12) contrast(1.02);
         min-height:520px;
       }
       .cat-hero .ph{display:none !important}
+      .cat-hero{position:relative}
+      .cat-hero-slides{position:absolute;inset:0;z-index:0;pointer-events:none}
+      .cat-hero-slides .ch-s{position:absolute;inset:0;background-color:#000308;background-size:contain;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity .9s ease}
+      .cat-hero-slides .ch-s.is-on{opacity:1}
+      .cat-hero::after{z-index:1;background:linear-gradient(90deg,rgba(0,3,8,.85) 0%,rgba(0,3,8,.45) 45%,rgba(0,3,8,0) 75%)}
       .cat-hero::after{
         background:linear-gradient(180deg,rgba(0,3,8,0) 0%,rgba(0,3,8,.08) 55%,rgba(0,3,8,.38) 100%) !important;
       }
@@ -558,6 +566,11 @@
 
   <!-- ΦΑΣΗ Γ — hero κατηγορίας (placeholder 1920×520, όπως το hero της αρχικής) -->
   <section class="cat-hero">
+    <div class="cat-hero-slides" aria-hidden="true">
+      <div class="ch-s is-on" style="background-image:url('assets/images/hero/cat_hero_1_timing.png?v=1')"></div>
+      <div class="ch-s" style="background-image:url('assets/images/hero/cat_hero_2_crank.png?v=1')"></div>
+      <div class="ch-s" style="background-image:url('assets/images/hero/cat_hero_3_camshafts.png?v=1')"></div>
+    </div>
     <div class="ph">CATEGORY HERO — 1920×520</div>
     <div class="container">
       <nav class="cat-breadcrumb" aria-label="breadcrumb">
@@ -987,6 +1000,14 @@
       a.closest('li').classList.add('is-current');
     });
   }catch(err){}
+})();
+</script>
+<script>
+(function(){
+  var s=document.querySelectorAll('.cat-hero-slides .ch-s');
+  if(!s.length) return;
+  var i=0;
+  setInterval(function(){ s[i].classList.remove('is-on'); i=(i+1)%s.length; s[i].classList.add('is-on'); },6000);
 })();
 </script>
 </body>

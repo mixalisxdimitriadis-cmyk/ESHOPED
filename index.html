@@ -117,6 +117,10 @@
 /* χωρίς κουτί στις κατηγορίες — μένει μόνο το hover της γραμμής */
 .em-catcol,.mp-col{background:transparent !important;border:0 !important;box-shadow:none !important;
   border-radius:0 !important;padding:0 8px !important}
+.site-header{position:relative;z-index:2000 !important}
+#header{z-index:2000 !important}
+
+.em-catcol h4,.mp-col h4{font-size:12.5px !important;overflow-wrap:break-word;hyphens:none}
 </style>
 <style id="v5-index-overrides">
 /* ===== V5 / index — διορθώσεις header & hero (μόνο index) ===== */
@@ -130,6 +134,11 @@
 .em-navrow .em-nav a,.em-navrow .em-nav button{font-size:14px;letter-spacing:.02em;background:none;border:0;color:inherit;cursor:pointer}
 /* DEV: κρυμμένο κουμπί «Προϊόντα» — μένει στο DOM ως τοποθέτηση */
 .em-hide-dev{display:none !important}
+/* hero: πλήρης εικόνα, χωρίς κόψιμο και χωρίς παραμόρφωση (2026-12-06) */
+@media (min-width:1024px){
+  .em-hero{background:#05070A !important}
+  .em-hero .em-slide img{object-fit:contain !important;object-position:center center !important;max-width:none !important}
+}
 /* hero στο μισό ύψος (690px -> 345px) */
 .em-hero{height:345px !important;min-height:0 !important;max-height:345px !important}
 .em-hero-copy h1{font-size:38px !important;margin-bottom:12px !important}
@@ -318,9 +327,9 @@
         <!-- start of hero (Dark 2) -->
         <section class="em-hero">
             <div class="em-slides">
-                <div class="em-slide is-active"><img src="assets/images/hero/hero_big_2_brake.jpg" alt="Δισκόφρενο"></div><div class="em-slides">
-                <div class="em-slide"><img src="assets/images/hero/hero_big_1_technician.jpg" alt="Τεχνικός με κυλινδροκεφαλή"></div>
-                <div class="em-slide"><img src="assets/images/hero/hero_big_4_engine.jpg" alt="Χώρος κινητήρα"></div>
+                <div class="em-slide is-active"><img src="assets/images/hero/hero_slider_1_brake.jpg" alt="Σύστημα πέδησης"></div><div class="em-slides">
+                <div class="em-slide"><img src="assets/images/hero/hero_slider_2_car.png" alt="Αυτοκίνητο"></div>
+                <div class="em-slide"><img src="assets/images/hero/hero_slider_3_oilpump.png" alt="Αντλία λαδιού"></div>
       </div>
             <div class="em-hero-inner">
                 <div class="container">
