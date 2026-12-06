@@ -129,7 +129,7 @@
     <style id="cat-hero-img">
       .cat-hero{
         background-color:#000308 !important;
-        background-image:url("assets/images/hero/kapakia.png?v=2") !important;
+        background-image:none !important;      /* αφαιρέθηκε το kapakia.png — φαινόταν στη μέση της εναλλαγής */
         background-position:center center !important;
         background-size:cover !important;      /* γεμίζει αριστερά-δεξιά */
         background-repeat:no-repeat !important;
@@ -138,8 +138,9 @@
       .cat-hero .ph{display:none !important}
       .cat-hero{position:relative}
       .cat-hero-slides{position:absolute;inset:0;z-index:0;pointer-events:none}
-      .cat-hero-slides .ch-s{position:absolute;inset:0;background-color:#000308;background-size:contain;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity .9s ease}
+      .cat-hero-slides .ch-s{position:absolute;inset:0;background-color:#000308;background-size:contain;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity .9s ease;z-index:1}
       .cat-hero-slides .ch-s.is-on{opacity:1}
+      .cat-hero-slides .ch-s.is-top{z-index:2}
       .cat-hero::after{z-index:1;background:linear-gradient(90deg,rgba(0,3,8,.85) 0%,rgba(0,3,8,.45) 45%,rgba(0,3,8,0) 75%)}
       .cat-hero::after{
         background:linear-gradient(180deg,rgba(0,3,8,0) 0%,rgba(0,3,8,.08) 55%,rgba(0,3,8,.38) 100%) !important;
@@ -1007,7 +1008,14 @@
   var s=document.querySelectorAll('.cat-hero-slides .ch-s');
   if(!s.length) return;
   var i=0;
-  setInterval(function(){ s[i].classList.remove('is-on'); i=(i+1)%s.length; s[i].classList.add('is-on'); },6000);
+  setInterval(function(){
+    var next=(i+1)%s.length;
+    s[next].classList.add('is-top');      /* η νέα μπαίνει ΑΠΟ ΠΑΝΩ */
+    s[next].classList.add('is-on');       /* fade-in πάνω στην παλιά — καμία ανάμιξη */
+    var prev=s[i];
+    setTimeout(function(){ prev.classList.remove('is-on'); prev.classList.remove('is-top'); },950);
+    i=next;
+  },6000);
 })();
 </script>
 </body>
